@@ -1,0 +1,211 @@
+@font-face{font-family:Bodoni;src:url(../fonts/bodoni-italic.woff2) format("woff2");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:Bodoni;src:url(../fonts/bodoni.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Hand;src:url(../fonts/kalam.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
+@font-face{font-family:Hand;src:url(../fonts/kalam-hindi.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:Sans;src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --night:#1b1021;--plum:#2c1836;--ivory:#f7ecdf;--mist:#cfbfd2;--pink:#ec7eb8;--amber:#ffc67a;--red:#b3172c;--ink:#2a1a26;
+  --out:cubic-bezier(.16,1,.3,1);--drop:cubic-bezier(.5,0,.75,.3);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.55 Sans,system-ui,sans-serif;color:var(--ivory);background:var(--night);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+fieldset{border:0;padding:0;min-width:0}
+h1,h2,h3,.sent{font-family:Bodoni,"Bodoni 72",Didot,serif;font-style:italic;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,7.2vw,5.2rem);line-height:.98}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:3px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+[hidden]{display:none!important}
+
+/* Buttons: gold is used for nothing else, so gold always means "press me". */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:999px;padding:17px 30px;background:linear-gradient(#ffd68c,#ffb84a);color:var(--ink);font-weight:700;font-size:1.125rem;line-height:1.2;text-decoration:none;box-shadow:0 5px 0 #b8731c,0 14px 30px -6px rgba(255,170,60,.45);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;-webkit-tap-highlight-color:transparent}
+.btn[data-go]::after,#send::after{content:"";width:22px;height:22px;flex:none;background:currentColor;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--i);mask:var(--i);transition:transform .25s var(--out)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b8731c,0 18px 36px -6px rgba(255,170,60,.6);filter:brightness(1.05)}.btn:hover::after{transform:translateX(5px)}}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8731c,0 6px 14px -4px rgba(255,170,60,.5)}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:999px}
+/* a slow ring says "this is next" */
+.btn.next::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--amber);pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){.btn.next::before{animation:ring 2.2s ease-out infinite}}
+@keyframes ring{0%{opacity:.9;transform:none}70%,100%{opacity:0;transform:scale(1.09,1.38)}}
+.btn.quiet{background:rgba(247,236,223,.08);color:var(--ivory);padding:13px 20px;font-weight:600;font-size:1rem;box-shadow:inset 0 0 0 1.5px rgba(247,236,223,.55)}
+@media(hover:hover){.btn.quiet:hover{background:rgba(247,236,223,.2);box-shadow:inset 0 0 0 1.5px var(--ivory)}}
+.btn.quiet:active{transform:scale(.97)}
+
+/* ---------- 1. Opening. Text always sits on solid night, never on the photo. */
+.intro{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:minmax(300px,1fr) auto;overflow:hidden}
+.intro-photo{position:relative;overflow:hidden}
+.intro-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.intro-photo::after{content:"";position:absolute;inset:auto 0 -1px;height:26%;background:linear-gradient(transparent,var(--night))}
+.intro-copy{position:relative;padding:2px var(--pad) max(28px,4svh);background:var(--night)}
+.intro h1{font-weight:400;letter-spacing:0}
+.friend{display:block;font-size:1.5rem;line-height:1.1}
+.sign{display:block;font:normal 600 min(14.6vw,96px)/1.05 Bodoni,"Bodoni 72",Didot,serif;letter-spacing:-.015em;white-space:nowrap;color:#fff;margin:4px 0 14px}
+.intro p{font-size:1.1875rem;line-height:1.5;max-width:30ch;text-wrap:pretty}
+.btn.big{margin-top:26px;padding:21px 38px;font-size:1.25rem;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:599px){.btn.big,.picks .btn,#send{display:flex;width:100%}}
+@media(min-width:900px){
+  .intro{grid-template:minmax(0,1fr)/minmax(0,46fr) minmax(0,54fr)}
+  .intro-photo{grid-area:1/2}
+  .intro-photo img{object-position:50% 36%}
+  .intro-photo::after{inset:0 auto 0 -1px;width:24%;height:auto;background:linear-gradient(90deg,var(--night),transparent)}
+  .intro-copy{grid-area:1/1;align-self:center;padding:40px 0 40px var(--pad);z-index:1;background:none}
+  .friend{font-size:2.25rem}
+  .sign{font-size:min(6.6vw,17vh);margin:6px 0 20px}
+  .intro p{font-size:1.5rem;line-height:1.42;max-width:27ch;text-wrap:balance}
+  .btn.big{margin-top:38px;font-size:1.375rem;padding:25px 48px}
+}
+/* Nothing moves until the photo and fonts are really there, so it never pops in. */
+@media(prefers-reduced-motion:no-preference){
+  .js .intro-photo img{opacity:0;transform:scale(1.07);transition:opacity 1.3s ease,transform 2.8s var(--out)}
+  .js .friend,.js .intro p,.js .btn.big{opacity:0;translate:0 18px;transition:opacity .9s ease,translate 1.1s var(--out),transform .18s ease,box-shadow .18s ease}
+  .js .sign{clip-path:inset(-20% 100% -20% -5%);transition:clip-path 1.7s .55s cubic-bezier(.45,.05,.3,1)}
+  .js .friend{transition-delay:.35s,.35s,0s}.js .intro p{transition-delay:1.35s,1.35s,0s}.js .btn.big{transition-delay:1.35s,1.35s,0s,0s}
+  .js.ready .intro-photo img{opacity:1;transform:none}
+  .js.ready .friend,.js.ready .intro p,.js.ready .btn.big{opacity:1;translate:0 0}
+  .js.ready .sign{clip-path:inset(-20% -5% -20% -5%)}
+}
+
+/* ---------- 2. The box */
+.box{position:relative;overflow:clip;padding:11svh var(--pad) 10svh;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-height:100svh;align-content:center}
+.stage{position:relative;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;inset:-6% -20%;background:radial-gradient(closest-side,rgba(255,176,96,.24),transparent)}
+.gift{position:relative;width:min(72vw,34svh);aspect-ratio:1;transform-origin:50% 88%}
+.gift::before{content:"";position:absolute;left:8%;right:4%;bottom:4%;height:19%;border-radius:50%;background:radial-gradient(closest-side,rgba(8,2,12,.75),transparent)}
+.gift>*{position:absolute;inset:0;width:100%;height:100%}
+.gift .g-item{inset:auto;left:28%;top:13%;width:46%;height:46%;opacity:0}
+.gift .g-back,.gift .g-front,.gift .g-lid{opacity:0}
+.gift.open .g-back,.gift.open .g-front,.gift.open .g-lid{opacity:1}
+.gift.open .g-closed{opacity:0}
+.steam{pointer-events:none;overflow:visible;opacity:0}
+.steam path{fill:none;stroke:#fff6ee;stroke-width:5;stroke-linecap:round;opacity:0;filter:blur(3px)}
+.steam.on{opacity:1;transition:opacity .6s}
+.steam.on path{animation:steam 3s ease-in-out infinite}
+.steam.on path:nth-child(2){animation-delay:-1s}.steam.on path:nth-child(3){animation-delay:-2s}
+@keyframes steam{0%{opacity:0;transform:translateY(14px) scaleX(.7)}35%{opacity:.8}100%{opacity:0;transform:translateY(-30px) scaleX(1.5)}}
+.steam path{transform-origin:50% 50%;transform-box:fill-box}
+
+.picks h3{font-size:1.75rem;line-height:1.1;margin-top:26px}
+.wraps,.items{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px -6px 0;max-width:560px}
+.pick{position:relative;display:block;cursor:pointer;text-align:center;padding:4px 2px 12px;-webkit-tap-highlight-color:transparent}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick img{width:100%;aspect-ratio:1;object-fit:contain;transition:transform .5s var(--out),opacity .3s;opacity:.72}
+.pick::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:8px;background:linear-gradient(var(--pink) 0 3px,transparent 3px 5px,var(--pink) 5px 8px);transform:scaleX(0);transition:transform .45s var(--out)}
+.pick:has(:checked)::after{transform:none}
+.pick:has(:checked) img{opacity:1;transform:translateY(-3px) scale(1.09)}
+@media(hover:hover){.pick:hover img{opacity:1;transform:translateY(-3px)}}
+.pick:has(:focus-visible){outline:2px solid var(--amber);border-radius:4px}
+.items .pick img{width:74%;margin:0 auto 4px}
+.items .pick span{font-size:.9375rem;color:var(--mist)}
+.items .pick:has(:checked) span{color:var(--ivory)}
+.wrap-name,.item-line{min-height:1.6em;margin-top:12px;color:var(--mist)}
+.picks .btn{margin-top:22px}
+@media(min-width:900px){
+  .box{grid-template-columns:1.1fr 1fr;align-items:center;gap:5vw;padding-block:8vh}
+  .gift{width:min(38vw,62vh);margin-top:9vh}
+  .gift.big{margin-top:0}
+  .picks h3{font-size:2rem;margin-top:34px}
+}
+
+/* ---------- 3. The note */
+.letter{min-height:100svh;align-content:center;position:relative;overflow:hidden;isolation:isolate;padding:9svh var(--pad) 16svh;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:30px}
+.letter h2{text-align:center}
+.paper{position:relative;width:min(100%,640px);background:#fbf3e6;color:var(--ink);padding:30px 24px 22px 66px;border-radius:2px;box-shadow:0 30px 70px -20px rgba(0,0,0,.65);rotate:-.8deg;font-family:Hand,"Segoe Print",cursive}
+.paper::before{content:"";position:absolute;inset:0 auto 0 34px;width:11px;background:linear-gradient(90deg,var(--pink) 0 3px,transparent 3px 8px,var(--pink) 8px 11px);opacity:.75}
+.dear{font-size:1.5rem;line-height:36px;padding:38px 92px 0 0}
+.paper textarea{display:block;width:100%;margin-top:14px;border:0;outline:0;resize:none;min-height:252px;padding:0;font-size:1.3125rem;line-height:36px;background:repeating-linear-gradient(transparent 0 34px,rgba(82,50,92,.2) 34px 35px,transparent 35px 36px) local;caret-color:var(--red);overflow:hidden}
+.paper textarea::placeholder,.paper input::placeholder{color:#7f6a78;opacity:1}
+.from{display:flex;align-items:baseline;gap:10px;margin-top:16px;font-size:1.5rem}
+.from input{flex:1;min-width:0;border:0;border-bottom:1.5px solid rgba(82,50,92,.35);border-radius:0;background:none;padding:2px 0;font-size:1.5rem;outline:0;transition:border-color .2s}
+.from input:focus{border-color:var(--red)}
+.err{font:500 .9375rem/1.4 Sans,sans-serif;color:var(--red);margin-top:6px}
+.err:empty{display:none}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.stamp{position:absolute;right:20px;top:18px;width:78px;padding:6px;background:#fff;rotate:3deg;--e:linear-gradient(#000 0 0) 50%/calc(100% - 7px) calc(100% - 7px) no-repeat,radial-gradient(circle,transparent 2.3px,#000 2.8px) -3.5px -3.5px/7px 7px;-webkit-mask:var(--e);mask:var(--e)}
+.stamp img{width:100%;aspect-ratio:.84;object-fit:cover}
+.stamp b{position:absolute;left:10px;bottom:9px;font:600 .6875rem/1 Sans,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.postmark{position:absolute;right:66px;top:52px;width:86px;rotate:-8deg;opacity:.55;pointer-events:none}
+.postmark path{fill:none;stroke:#4b3056;stroke-width:1.6}
+.send-row{width:min(100%,640px);display:grid;gap:16px;justify-items:start}
+.failed{width:min(100%,640px);background:#fbf3e6;color:var(--ink);padding:14px 18px;border-left:6px solid var(--red)}
+@media(min-width:900px){.paper{padding:42px 40px 32px 92px}.paper::before{left:46px}.stamp{width:104px;right:30px;top:26px}.postmark{right:92px;top:70px;width:108px}.dear{padding:62px 140px 0 0}}
+
+/* branches of the same tree lean in beside the note */
+.letter::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:34%;background:linear-gradient(var(--night),transparent)}
+.letter::after{content:"";position:absolute;z-index:-2;right:-46vw;bottom:-34vw;width:112vw;aspect-ratio:2/3;background:url(../img/tree-a-s.webp) center/contain no-repeat,url(../img/tree-base-s.webp) center/contain no-repeat;opacity:.55;-webkit-mask:linear-gradient(transparent 34%,#000 72%);mask:linear-gradient(transparent 34%,#000 72%)}
+@media(min-width:900px){.letter::after{right:-24vw;bottom:-26vh;width:70vw;opacity:.8;background-image:url(../img/tree-a-l.webp),url(../img/tree-base-l.webp);-webkit-mask:none;mask:none}}
+
+/* scroll reveal, one gesture */
+@media(prefers-reduced-motion:no-preference){.reveal{clip-path:inset(-10% -5% 100% -5%);transform:translateY(34px);transition:clip-path 1s var(--out),transform 1s var(--out)}.in .reveal{clip-path:inset(-10% -5% -25% -5%);transform:none}}
+
+/* ---------- 4. Wrapping */
+.wrapping{position:fixed;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:4svh;background:radial-gradient(60% 46% at 50% 46%,#4a2440,#1b1021 75%);overflow:hidden}
+.wrap-stage{position:relative}
+.gift.big{width:min(78vw,52svh)}
+.note{position:absolute;left:50%;top:-14%;width:46%;aspect-ratio:1.25;margin-left:-23%;background:#fbf3e6;color:var(--ink);padding:7% 6%;font:300 1rem/1.35 Hand,cursive;overflow:hidden;opacity:0;box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
+.note span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tag{position:absolute;left:44%;top:56%;padding:12px 18px 12px 34px;background:var(--ivory);color:var(--ink);transform-origin:14px 50%;opacity:0;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);max-width:min(52vw,320px)}
+.tag::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#5b1836}
+.tag .t1{display:block;font:italic 500 1.375rem/1.1 Bodoni,serif}
+.tag .t2{display:block;font:300 1.0625rem/1.3 Hand,cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font:italic 500 1.75rem/1.2 Bodoni,serif;min-height:1.2em}
+body.busy{overflow:hidden}
+
+/* ---------- 5. Outro: the real photo, and his reply on solid night */
+.outro{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:minmax(270px,1fr) auto;overflow:hidden;isolation:isolate}
+.outro-photo{position:relative;overflow:hidden}
+.outro-photo::after{content:"";position:absolute;inset:auto 0 -1px;height:24%;background:linear-gradient(transparent,var(--night))}
+.pic{position:absolute;left:0;top:50%;width:122%;aspect-ratio:729/1280;transform:translateY(-49%)}
+.pic img{width:100%;height:100%}
+#phone{position:absolute;left:28%;top:45%;width:1px;height:1px}
+.outro-copy{position:relative;z-index:2;padding:0 var(--pad) max(24px,3.4svh)}
+.sent-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sent{font-size:1.5rem;line-height:1;outline:0}
+.sent span{display:block;margin-bottom:4px}
+.sent b{display:block;font:normal 600 min(16.5vw,92px)/1 Bodoni,"Bodoni 72",Didot,serif;letter-spacing:-.015em;color:#fff}
+.landed{width:min(27vw,120px);flex:none}
+.talk{min-height:128px;margin-top:16px}
+.bubble{width:fit-content;max-width:100%;background:#fbf3e6;color:var(--ink);padding:16px 20px;border-radius:4px 22px 22px 22px;transform-origin:0 0}
+.wish{font-size:1.1875rem;font-weight:500;line-height:1.42;text-wrap:pretty}
+.wish span{display:inline-block;white-space:pre}
+.dots{display:none;gap:6px;height:27px;align-items:center}
+.typing .dots{display:flex}.typing .wish{display:none}
+.dots i{width:9px;height:9px;border-radius:50%;background:#8a6f86;animation:dot 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.14s}.dots i:nth-child(3){animation-delay:.28s}
+@keyframes dot{40%{transform:translateY(-6px);background:var(--red)}80%{transform:none}}
+.outro-actions{display:flex;flex-wrap:wrap;gap:16px 10px;margin-top:18px}
+@media(max-width:599px){#more{width:100%}.outro-actions .quiet{flex:1 1 auto}}
+.preview{position:absolute;left:0;right:0;top:0;padding:8px 16px;text-align:center;font-size:.875rem;background:var(--ivory);color:var(--ink);z-index:5}
+.fly{position:absolute;z-index:1;pointer-events:none;font-size:1.75rem;left:0;top:0;will-change:transform}
+@media(min-width:900px){
+  .outro{grid-template:minmax(0,1fr)/minmax(0,42fr) minmax(0,58fr)}
+  .outro-photo::after{inset:0 -1px 0 auto;width:26%;height:auto;background:linear-gradient(90deg,transparent,var(--night))}
+  .pic{width:max(42vw,57vh);transform:translateY(-54%)}
+  .outro-copy{align-self:center;padding:40px var(--pad) 40px 4vw;max-width:820px}
+  .sent-row{justify-content:flex-start;gap:36px}
+  .sent{font-size:2.25rem}
+  .sent b{font-size:min(8.6vw,20vh)}
+  .landed{width:min(13vw,24vh)}
+  .talk{min-height:150px;margin-top:30px}
+  .bubble{padding:24px 30px;max-width:600px}
+  .wish{font-size:1.625rem;line-height:1.38}
+  .outro-actions{margin-top:26px}
+}
+
+/* once a gift is picked, the next step stays on screen */
+@media(max-width:899px){.picks .btn.next{position:sticky;bottom:18px;z-index:2}}
+
+/* short phones */
+@media(max-width:899px) and (max-height:720px){
+  .pic{transform:translateY(-44.5%)}
+  .landed{width:84px}.talk{min-height:112px}.wish{font-size:1.125rem}.sent b{font-size:13vw}
+  .box{padding-top:8svh}.box .gift{width:29svh}
+}
+@media(max-width:420px){.btn.quiet{font-size:.9375rem;padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i,.steam path{animation:none!important}}

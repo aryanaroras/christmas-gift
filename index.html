@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leave a gift for Aryan Arora</title>
+<meta name="description" content="I asked Santa for his saxophone. He said no. So this year it's up to you.">
+<meta name="theme-color" content="#1b1021">
+<meta property="og:title" content="Leave a gift for Aryan Arora">
+<meta property="og:description" content="I asked Santa for his saxophone. He said no. So this year it's up to you.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aryanaroras.github.io/christmas-gift/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/santa.webp" as="image" type="image/webp">
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main id="page">
+
+  <!-- 1. Opening: the Santa photo, his name, one button -->
+  <section class="intro" id="intro" aria-labelledby="name">
+    <div class="intro-photo"><img id="photo" src="img/santa.webp" width="822" height="1130" fetchpriority="high" alt="Aryan reaching for the saxophone of a life-size Santa under string lights"></div>
+    <div class="intro-copy">
+      <h1 id="name" aria-label="Your friend Aryan Arora"><span class="friend" aria-hidden="true">Your friend</span><span class="sign" aria-hidden="true">Aryan Arora</span></h1>
+      <p>asked Santa for his saxophone. Santa said no. So this year it's up to you.</p>
+      <a class="btn big next" href="#box" data-go="box">Wrap me a gift</a>
+    </div>
+  </section>
+
+  <form id="gift" novalidate>
+
+    <!-- 2. The box -->
+    <section class="box" id="box" aria-labelledby="box-t">
+      <div class="stage">
+        <div class="gift" id="stageGift" data-wrap="denim" aria-hidden="true"></div>
+      </div>
+
+      <div class="picks">
+        <h2 id="box-t" class="reveal">Pick a box</h2>
+        <fieldset class="wraps">
+          <legend class="sr">Wrapping</legend>
+        </fieldset>
+        <p class="wrap-name" id="wrapName" aria-live="polite"></p>
+
+        <h3 id="in-t">Now hide something in it</h3>
+        <fieldset class="items">
+          <legend class="sr">What goes inside</legend>
+        </fieldset>
+        <p class="item-line" id="itemLine" aria-live="polite"></p>
+
+        <a class="btn" id="toNote" href="#letter" data-go="letter">Write the note</a>
+      </div>
+    </section>
+
+    <!-- 3. The note -->
+    <section class="letter" id="letter" aria-labelledby="letter-t">
+      <h2 id="letter-t" class="reveal">Write me anything</h2>
+      <div class="paper">
+        <div class="stamp" aria-hidden="true"><img src="img/stamp.webp" width="260" height="310" loading="lazy" alt=""><b>25 Dec</b></div>
+        <svg class="postmark" viewBox="0 0 120 60" aria-hidden="true"><path d="M2 14q9-8 18 0t18 0 18 0 18 0 18 0 18 0M2 28q9-8 18 0t18 0 18 0 18 0 18 0 18 0M2 42q9-8 18 0t18 0 18 0 18 0 18 0 18 0"/></svg>
+        <p class="dear">Dear Aryan,</p>
+        <label class="sr" for="msg">Your message</label>
+        <textarea id="msg" name="message" rows="7" maxlength="1500" required aria-describedby="msgErr"></textarea>
+        <p class="err" id="msgErr" role="alert"></p>
+        <div class="from">
+          <label for="who">Love,</label>
+          <input id="who" name="name" type="text" maxlength="60" autocomplete="name" placeholder="your name" required aria-describedby="whoErr">
+        </div>
+        <p class="err" id="whoErr" role="alert"></p>
+        <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <div class="send-row">
+        <button class="btn" type="submit" id="send">Send it to Aryan</button>
+      </div>
+      <p class="failed" id="failed" role="alert" hidden></p>
+    </section>
+  </form>
+</main>
+
+<!-- 4. Wrapping -->
+<div class="wrapping" id="wrapping" hidden>
+  <div class="wrap-stage">
+    <div class="gift big" id="sendGift" aria-hidden="true"></div>
+    <div class="note" id="note" aria-hidden="true"><span></span></div>
+    <div class="tag" id="tag" aria-hidden="true"><span class="t1">To Aryan</span><span class="t2"></span></div>
+  </div>
+  <p class="status" id="status" role="status"></p>
+</div>
+
+<!-- 5. Outro -->
+<section class="outro" id="outro" hidden aria-labelledby="sent-t">
+  <div class="outro-photo"><div class="pic">
+    <img src="img/aryan-phone.webp" width="729" height="1280" alt="Aryan by a Christmas-lit bar, smiling at his phone as he reads your note">
+    <i id="phone" aria-hidden="true"></i>
+  </div></div>
+  <div class="outro-copy">
+    <div class="sent-row">
+      <h2 class="sent" id="sent-t" tabindex="-1"><span>Sent to</span> <b>Aryan</b></h2>
+      <img class="landed" id="landed" alt="" width="600" height="600">
+    </div>
+    <div class="talk">
+      <div class="bubble" id="bubble">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p class="wish" id="wish" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="outro-actions" id="actions">
+      <button class="btn" type="button" id="more">Text me back again</button>
+      <a class="btn quiet" id="coffee" target="_blank" rel="noopener" hidden>Buy me a real coffee ☕</a>
+      <button class="btn quiet" type="button" id="share">Pass it to a friend</button>
+      <button class="btn quiet" type="button" id="again">Send another gift</button>
+    </div>
+  </div>
+  <p class="preview" id="preview" hidden>Preview mode: this gift was not delivered. Add your Google Sheet link in js/config.js.</p>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/snow.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
